@@ -20,6 +20,31 @@ struct MyStringHash {
     HASH_INDEX_T operator()(const std::string& k) const
     {
         // Add your code here
+        unsigned long long w[5] = {0,0,0,0,0};
+        int wIndex = 4;
+        int end = static_cast<int>(k.length());
+
+        while(end > 0 && wIndex >= 0) {
+          int start = end - 6;
+          if(start < 0){
+            start = 0;
+          }
+          unsigned long long value = 0;
+
+          for(int i = start; i < end; i++) {
+            value = value * 36 + letterDigitToNumber(k[i]);
+          }
+
+          w[wIndex] = value;
+          wIndex--;
+          end = start;
+        }
+        unsigned long long hashValue = 0;
+        for(int i = 0; i < 5; i++) {
+          hashValue += static_cast<unsigned long long>(rValues[i]) * w[i];
+        }
+
+        return static_cast<HASH_INDEX_T>(hashValue);
 
 
     }
@@ -28,6 +53,19 @@ struct MyStringHash {
     HASH_INDEX_T letterDigitToNumber(char letter) const
     {
         // Add code here or delete this helper function if you do not want it
+        if(letter >= 'A' && letter <= 'Z') {
+          letter = letter - 'A' + 'a';
+        }
+
+        if(letter >= 'a' && letter <= 'z') {
+          return letter - 'a';
+        }
+
+        if(letter >= '0' && letter <= '9') {
+          return letter - '0' + 26;
+        }
+
+        return 0;
 
     }
 
